@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Anime Viewer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #F8FAFC,
+        #E0F2FE,
+        #FCE7F3
+    );
+
+    color:#1E293B;
+}
+
+#home{
+    background: url(backgroundimg.jpg);
+    background-size: cover;
+}
+
+/* NAVBAR */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:15px 50px;
+
+    background:rgba(255,255,255,0.85);
+
+    backdrop-filter:blur(10px);
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    text-decoration:none;
+
+    color:#FF7A00;
+
+    font-size:24px;
+
+    font-weight:700;
+}
+
+.logo img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#1E293B;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#FF7A00;
+}
+
+/* search */
+.search-container{
+    display:flex;
+    align-items:center;
+    background:white;
+    border-radius:50px;
+    overflow:hidden;
+    border:2px solid transparent;
+    transition:0.3s;
+}
+
+.search-container:focus-within{
+    border-color:#FF7A00;
+    box-shadow:0 0 10px rgba(255,122,0,.3);
+}
+
+.search-container input{
+    border:none;
+    outline:none;
+    padding:12px 18px;
+    width:250px;
+    font-size:15px;
+}
+
+.search-container button{
+    border:none;
+    background:#FF7A00;
+    color:white;
+    padding:12px 18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.search-container button:hover{
+    background:#1E293B;
+}
+
+.card{
+    transition:0.4s;
+}
+
+/* Hero */
+
+.hero{
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    background:
+    linear-gradient(
+        rgba(255,255,255,0.6),
+        rgba(255,255,255,0.7)
+    ),
+    url("hero.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h1{
+    font-size:4rem;
+}
+
+.hero p{
+    margin-top:15px;
+    max-width:600px;
+    color:#475569;
+}
+
+.hero button{
+    margin-top:25px;
+
+    padding:14px 30px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#FF7A00;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.hero button:hover{
+    transform:translateY(-5px);
+}
+
+/* SECTIONS */
+
+.section{
+    padding:80px 8%;
+}
+
+.section h2{
+    margin-bottom:30px;
+    font-size:2rem;
+}
+
+/* Dropdown */
+
+.dropdown{
+    position:relative;
+}
+
+.dropdown-menu{
+
+    position:absolute;
+
+    top:100%;
+    left:0;
+
+    width:200px;
+
+    background:white;
+
+    list-style:none;
+
+    border-radius:10px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+    display:none;
+
+    overflow:hidden;
+
+    z-index:999;
+}
+
+.dropdown-menu li{
+    width:100%;
+}
+
+.dropdown-menu a{
+
+    display:block;
+
+    padding:12px 18px;
+
+    color:#1E293B;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.dropdown-menu a:hover{
+    background:#FF7A00;
+    color:white;
+}
+
+.dropdown:hover .dropdown-menu{
+    display:block;
+}
+
+/* GRID */
+
+.anime-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.card h3{
+    margin-bottom:8px;
+}
+
+.rating{
+    color:#FF7A00;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:white;
+    margin-top:50px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+        padding:15px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .search-container input{
+        width:160px;
+    }
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+}
+
+.category-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.category-list a{
+    text-decoration:none;
+    background:white;
+    color:#1E293B;
+    padding:12px 22px;
+    border-radius:30px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.category-list a:hover{
+    background:#FF7A00;
+    color:white;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION-->
+
+<nav>
+
+    <a href="#home" class="logo">
+
+        <img src="logo.png" alt="logo">
+
+        <span>Anime Viewer</span>
+
+    </a>
+
+    <ul class="nav-links">
+
+        <li><a href="#new">New</a></li>
+
+        <li><a href="#trending">Trending</a></li>
+
+        <li><a href="#popular">Popular</a></li>
+
+        <li><a href="#catogories">Catogories</a></li>
+
+    </ul>
+
+    <div class="search-container">
+
+        <input
+        type="text"
+        placeholder="Search Anime..."
+        id="searchInput">
+
+        <button type="submit">🔍</button>
+
+    </div>
+
+</nav>
+<section class="hero" id="home">
+
+    <h1>Discover Amazing Anime</h1>
+    <p>
+        Watch trending anime, explore popular series,
+        and discover your next favorite adventure.
+    </p>
+</section>
+
+<!-- new -->
+ <section class="section" id="new">
+    <h2>Newly Released Anime</h2>
+    <div class="anime-grid">
+        <div class="card">
+            <img src="gojo.jpg">
+            <div class="card-content">
+                <h3>One Piece</h3>
+                <p class="rating">⭐ 9.8</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime2.jpg">
+            <div class="card-content">
+                <h3>Naruto</h3>
+                <p class="rating">⭐ 9.6</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime3.jpg">
+            <div class="card-content">
+                <h3>Demon Slayer</h3>
+                <p class="rating">⭐ 9.5</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime4.jpg">
+            <div class="card-content">
+                <h3>Jujutsu Kaisen</h3>
+                <p class="rating">⭐ 9.7</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<!-- trend -->
+<section class="section" id="trending">
+    <h2>🔥 Trending Anime</h2>
+    <div class="anime-grid">
+        <div class="card">
+            <img src="gojo.jpg">
+            <div class="card-content">
+                <h3>One Piece</h3>
+                <p class="rating">⭐ 9.8</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime2.jpg">
+            <div class="card-content">
+                <h3>Naruto</h3>
+                <p class="rating">⭐ 9.6</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime3.jpg">
+            <div class="card-content">
+                <h3>Demon Slayer</h3>
+                <p class="rating">⭐ 9.5</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime4.jpg">
+            <div class="card-content">
+                <h3>Jujutsu Kaisen</h3>
+                <p class="rating">⭐ 9.7</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- POPULAR -->
+
+<section class="section" id="popular">
+
+    <h2>🌟 Popular Anime</h2>
+
+    <div class="anime-grid">
+
+        <div class="card">
+            <img src="anime2.jpg">
+            <div class="card-content">
+                <h3>Attack on Titan</h3>
+                <p class="rating">⭐ 9.9</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime3.jpg">
+            <div class="card-content">
+                <h3>Bleach</h3>
+                <p class="rating">⭐ 9.4</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime4.jpg">
+            <div class="card-content">
+                <h3>Chainsaw Man</h3>
+                <p class="rating">⭐ 9.3</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="logo.png">
+            <div class="card-content">
+                <h3>Blue Lock</h3>
+                <p class="rating">⭐ 9.2</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section" id="catogories">
+
+    <h2>Categories</h2>
+
+    <li class="dropdown">
+
+    <a href="#">Categories ▼</a>
+
+    <ul class="dropdown-menu">
+
+        <li><a href="#action">Action</a></li>
+        <li><a href="#adventure">Adventure</a></li>
+        <li><a href="#fantasy">Fantasy</a></li>
+        <li><a href="#romance">Romance</a></li>
+        <li><a href="#comedy">Comedy</a></li>
+        <li><a href="#sports">Sports</a></li>
+        <li><a href="#horror">Horror</a></li>
+
+    </ul>
+
+</li>
+
+</section>
+
+<section id="action">
+<h2>Action Anime</h2>
+ <div class="anime-grid">
+
+        <div class="card">
+            <img src="anime2.jpg">
+            <div class="card-content">
+                <h3>Attack on Titan</h3>
+                <p class="rating">⭐ 9.9</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime3.jpg">
+            <div class="card-content">
+                <h3>Bleach</h3>
+                <p class="rating">⭐ 9.4</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime4.jpg">
+            <div class="card-content">
+                <h3>Chainsaw Man</h3>
+                <p class="rating">⭐ 9.3</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="logo.png">
+            <div class="card-content">
+                <h3>Blue Lock</h3>
+                <p class="rating">⭐ 9.2</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="adventure">
+<h2>Adventure Anime</h2>
+ <div class="anime-grid">
+
+        <div class="card">
+            <img src="anime2.jpg">
+            <div class="card-content">
+                <h3>Attack on Titan</h3>
+                <p class="rating">⭐ 9.9</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime3.jpg">
+            <div class="card-content">
+                <h3>Bleach</h3>
+                <p class="rating">⭐ 9.4</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime4.jpg">
+            <div class="card-content">
+                <h3>Chainsaw Man</h3>
+                <p class="rating">⭐ 9.3</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="logo.png">
+            <div class="card-content">
+                <h3>Blue Lock</h3>
+                <p class="rating">⭐ 9.2</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="fantasy">
+<h2>Fantasy Anime</h2>
+ <div class="anime-grid">
+
+        <div class="card">
+            <img src="anime2.jpg">
+            <div class="card-content">
+                <h3>Attack on Titan</h3>
+                <p class="rating">⭐ 9.9</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime3.jpg">
+            <div class="card-content">
+                <h3>Bleach</h3>
+                <p class="rating">⭐ 9.4</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="anime4.jpg">
+            <div class="card-content">
+                <h3>Chainsaw Man</h3>
+                <p class="rating">⭐ 9.3</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="logo.png">
+            <div class="card-content">
+                <h3>Blue Lock</h3>
+                <p class="rating">⭐ 9.2</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer id="contact">
+
+    <h3>Anime Viewer </h3>
+    <p>created by irfa@1123</p>
+
+</footer>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.querySelector(".search-container button");
+
+function searchAnime() {
+
+    let filter = searchInput.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        let title = card.querySelector("h3").textContent.toLowerCase();
+
+        if(title.includes(filter)){
+            card.style.opacity = "1";
+            card.style.transform = "scale(1)";
+        }
+        else{
+            card.style.opacity = "0.2";
+            card.style.transform = "scale(0.9)";
+        }
+
+    });
+}
+
+searchInput.addEventListener("keyup", searchAnime);
+searchBtn.addEventListener("click", searchAnime);
+</script>
+</body>
+</html>
