@@ -17,4 +17,4 @@ A modern Anime Viewer UI inspired by anime streaming platforms.
 - JavaScript
 
 ## Live Demo
-https://yourusername.github.io/anime-viewer/
+(https://m-irfanashirin.github.io/anime-streaming-ui/)
